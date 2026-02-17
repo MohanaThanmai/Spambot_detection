@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+
+{% block title %}Batch Prediction - Spambot Detection{% endblock %}
+
+{% block content %}
+<div class="batch-container">
+    <div class="container">
+        <div class="page-header">
+            <h1><i class="fas fa-upload"></i> Batch Prediction</h1>
+            <p>Upload a CSV file to analyze multiple accounts simultaneously</p>
+        </div>
+
+        <div class="upload-card">
+            <form method="POST" action="{{ url_for('batch_predict') }}" enctype="multipart/form-data">
+                <div class="upload-area">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h3>Upload CSV File</h3>
+                    <p>Select a CSV file containing account data</p>
+                    <input type="file" name="file" accept=".csv" required id="fileInput" style="display: none;">
+                    <label for="fileInput" class="btn btn-primary">
+                        <i class="fas fa-folder-open"></i> Choose File
+                    </label>
+                    <p id="fileName" class="file-name"></p>
+                </div>
+                <button type="submit" class="btn btn-success btn-lg">
+                    <i class="fas fa-play"></i> Start Batch Analysis
+                </button>
+            </form>
+        </div>
+
+        <div class="info-card">
+            <h3><i class="fas fa-info-circle"></i> CSV Format Requirements</h3>
+            <p>Your CSV file must include the following columns:</p>
+            <div class="column-list">
+                <div class="column-group">
+                    <h4>Account Information:</h4>
+                    <ul>
+                        <li>account_age_days</li>
+                        <li>followers_count</li>
+                        <li>following_count</li>
+                        <li>total_posts</li>
+                        <li>posts_per_day</li>
+                        <li>follower_following_ratio</li>
+                    </ul>
+                </div>
+                <div class="column-group">
+                    <h4>Engagement Metrics:</h4>
+                    <ul>
+                        <li>avg_likes_per_post</li>
+                        <li>avg_retweets_per_post</li>
+                        <li>has_profile_pic (0 or 1)</li>
+                        <li>has_bio (0 or 1)</li>
+                        <li>bio_length</li>
+                        <li>has_url (0 or 1)</li>
+                    </ul>
+                </div>
+                <div class="column-group">
+                    <h4>Behavioral Patterns:</h4>
+                    <ul>
+                        <li>is_verified (0 or 1)</li>
+                        <li>tweet_similarity_score</li>
+                        <li>hashtag_ratio</li>
+                        <li>mention_ratio</li>
+                        <li>url_ratio</li>
+                        <li>posting_time_variance</li>
+                        <li>reputation_score</li>
+                        <li>network_diversity</li>
+                        <li>default_profile (0 or 1)</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="download-sample" style="margin-top: 2rem; padding: 1.5rem; background: #f8f9fa; border-radius: 8px; text-align: center;">
+                <p style="margin-bottom: 1rem;"><i class="fas fa-download"></i> <strong>Download sample CSV template to get started</strong></p>
+                <a href="{{ url_for('static', filename='sample_batch.csv') }}" class="btn btn-outline" download>
+                    <i class="fas fa-file-csv"></i> Download Sample Template
+                </a>
+            </div>
+        </div>
+
+        <div class="info-card" style="margin-top: 2rem;">
+            <h3><i class="fas fa-lightbulb"></i> Tips for Batch Upload</h3>
+            <ul style="list-style: none; padding: 0;">
+                <li style="padding: 0.5rem 0; border-bottom: 1px solid #e0e0e0;">
+                    <i class="fas fa-check-circle" style="color: #27ae60; margin-right: 0.5rem;"></i>
+                    Include an optional 'username' column to identify accounts
+                </li>
+                <li style="padding: 0.5rem 0; border-bottom: 1px solid #e0e0e0;">
+                    <i class="fas fa-check-circle" style="color: #27ae60; margin-right: 0.5rem;"></i>
+                    Maximum file size: 16 MB
+                </li>
+                <li style="padding: 0.5rem 0; border-bottom: 1px solid #e0e0e0;">
+                    <i class="fas fa-check-circle" style="color: #27ae60; margin-right: 0.5rem;"></i>
+                    Process up to 1000 accounts at once
+                </li>
+                <li style="padding: 0.5rem 0;">
+                    <i class="fas fa-check-circle" style="color: #27ae60; margin-right: 0.5rem;"></i>
+                    Results include prediction and confidence score for each account
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('fileInput').addEventListener('change', function(e) {
+    const fileName = e.target.files[0]?.name;
+    if (fileName) {
+        document.getElementById('fileName').textContent = 'Selected: ' + fileName;
+        document.getElementById('fileName').style.color = '#27ae60';
+        document.getElementById('fileName').style.fontWeight = 'bold';
+    }
+});
+</script>
+
+<style>
+.batch-container {
+    padding: 2rem 0;
+}
+
+.upload-card {
+    background: white;
+    padding: 3rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+}
+
+.upload-area {
+    text-align: center;
+    padding: 3rem;
+    border: 3px dashed #dfe6e9;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    transition: all 0.3s ease;
+}
+
+.upload-area:hover {
+    border-color: #3498db;
+    background: #f8f9fa;
+}
+
+.upload-area i {
+    font-size: 4rem;
+    color: #3498db;
+    margin-bottom: 1rem;
+}
+
+.upload-area h3 {
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+}
+
+.file-name {
+    margin-top: 1rem;
+    color: #3498db;
+    font-weight: 500;
+    min-height: 1.5rem;
+}
+
+.column-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+.column-group h4 {
+    color: #2c3e50;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.column-group ul {
+    list-style: none;
+    padding: 0;
+}
+
+.column-group ul li {
+    padding: 0.5rem 0;
+    color: #555;
+    border-bottom: 1px solid #eee;
+}
+
+.column-group ul li:last-child {
+    border-bottom: none;
+}
+</style>
+{% endblock %}

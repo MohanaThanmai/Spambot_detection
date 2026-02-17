@@ -1,0 +1,601 @@
+{% extends "base.html" %}
+
+{% block title %}About - Spambot Detection{% endblock %}
+
+{% block content %}
+<div class="about-container">
+    <div class="container">
+        <div class="page-header">
+            <h1><i class="fas fa-info-circle"></i> About Spambot Detection System</h1>
+            <p>Protecting Social Media Ecosystems with Intelligent AI Technology</p>
+        </div>
+
+        <div class="about-content">
+            <!-- Hero Section with Stats -->
+            <div class="stats-showcase">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-shield-alt"></i></div>
+                    <div class="stat-number">80-85%</div>
+                    <div class="stat-label">Detection Accuracy</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-robot"></i></div>
+                    <div class="stat-number">22</div>
+                    <div class="stat-label">Behavioral Features</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-brain"></i></div>
+                    <div class="stat-number">4</div>
+                    <div class="stat-label">ML Models</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-bolt"></i></div>
+                    <div class="stat-number">&lt;2s</div>
+                    <div class="stat-label">Analysis Time</div>
+                </div>
+            </div>
+
+            <section class="about-section">
+                <h2><i class="fas fa-question-circle"></i> What Problem Does This Solve?</h2>
+                <p class="intro-text">
+                    Social media platforms face a growing epidemic of fake accounts, automated bots, and fraudulent followers 
+                    that manipulate engagement metrics, spread misinformation, and degrade user trust. Our AI-powered detection 
+                    system provides an intelligent, transparent solution to identify and filter these malicious actors.
+                </p>
+            </section>
+
+            <!-- Interactive Flash Cards -->
+            <section class="about-section">
+                <h2><i class="fas fa-lightbulb"></i> Key Use Cases</h2>
+                <p style="margin-bottom: 2rem; color: #666;">Click on any card to learn more about how this system helps different industries</p>
+                
+                <div class="flashcards-container">
+                    <div class="flashcard" onclick="flipCard(this)">
+                        <div class="flashcard-inner">
+                            <div class="flashcard-front">
+                                <div class="card-icon"><i class="fas fa-users"></i></div>
+                                <h3>Social Media Platforms</h3>
+                                <p>Maintain authentic communities</p>
+                                <span class="flip-hint">Click to learn more →</span>
+                            </div>
+                            <div class="flashcard-back">
+                                <h3>Platform Moderation</h3>
+                                <ul>
+                                    <li><i class="fas fa-check"></i> Detect fake follower networks</li>
+                                    <li><i class="fas fa-check"></i> Identify spam campaigns</li>
+                                    <li><i class="fas fa-check"></i> Protect user experience</li>
+                                    <li><i class="fas fa-check"></i> Maintain engagement quality</li>
+                                    <li><i class="fas fa-check"></i> Reduce platform manipulation</li>
+                                </ul>
+                                <span class="flip-hint">← Click to go back</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flashcard" onclick="flipCard(this)">
+                        <div class="flashcard-inner">
+                            <div class="flashcard-front">
+                                <div class="card-icon"><i class="fas fa-bullhorn"></i></div>
+                                <h3>Marketing Agencies</h3>
+                                <p>Verify influencer authenticity</p>
+                                <span class="flip-hint">Click to learn more →</span>
+                            </div>
+                            <div class="flashcard-back">
+                                <h3>Influencer Verification</h3>
+                                <ul>
+                                    <li><i class="fas fa-check"></i> Audit influencer followers</li>
+                                    <li><i class="fas fa-check"></i> Validate engagement rates</li>
+                                    <li><i class="fas fa-check"></i> Detect purchased followers</li>
+                                    <li><i class="fas fa-check"></i> Ensure marketing ROI</li>
+                                    <li><i class="fas fa-check"></i> Protect brand reputation</li>
+                                </ul>
+                                <span class="flip-hint">← Click to go back</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flashcard" onclick="flipCard(this)">
+                        <div class="flashcard-inner">
+                            <div class="flashcard-front">
+                                <div class="card-icon"><i class="fas fa-building"></i></div>
+                                <h3>Corporate Security</h3>
+                                <p>Monitor brand reputation</p>
+                                <span class="flip-hint">Click to learn more →</span>
+                            </div>
+                            <div class="flashcard-back">
+                                <h3>Brand Protection</h3>
+                                <ul>
+                                    <li><i class="fas fa-check"></i> Identify coordinated attacks</li>
+                                    <li><i class="fas fa-check"></i> Detect fake reviews</li>
+                                    <li><i class="fas fa-check"></i> Monitor competitor tactics</li>
+                                    <li><i class="fas fa-check"></i> Prevent reputation damage</li>
+                                    <li><i class="fas fa-check"></i> Track disinformation campaigns</li>
+                                </ul>
+                                <span class="flip-hint">← Click to go back</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flashcard" onclick="flipCard(this)">
+                        <div class="flashcard-inner">
+                            <div class="flashcard-front">
+                                <div class="card-icon"><i class="fas fa-newspaper"></i></div>
+                                <h3>News Organizations</h3>
+                                <p>Combat misinformation</p>
+                                <span class="flip-hint">Click to learn more →</span>
+                            </div>
+                            <div class="flashcard-back">
+                                <h3>Information Integrity</h3>
+                                <ul>
+                                    <li><i class="fas fa-check"></i> Identify bot-driven narratives</li>
+                                    <li><i class="fas fa-check"></i> Detect fake news spreaders</li>
+                                    <li><i class="fas fa-check"></i> Verify source credibility</li>
+                                    <li><i class="fas fa-check"></i> Track viral manipulation</li>
+                                    <li><i class="fas fa-check"></i> Protect journalistic integrity</li>
+                                </ul>
+                                <span class="flip-hint">← Click to go back</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flashcard" onclick="flipCard(this)">
+                        <div class="flashcard-inner">
+                            <div class="flashcard-front">
+                                <div class="card-icon"><i class="fas fa-university"></i></div>
+                                <h3>Research Institutions</h3>
+                                <p>Study online behavior</p>
+                                <span class="flip-hint">Click to learn more →</span>
+                            </div>
+                            <div class="flashcard-back">
+                                <h3>Academic Research</h3>
+                                <ul>
+                                    <li><i class="fas fa-check"></i> Analyze social dynamics</li>
+                                    <li><i class="fas fa-check"></i> Study bot behavior patterns</li>
+                                    <li><i class="fas fa-check"></i> Test detection algorithms</li>
+                                    <li><i class="fas fa-check"></i> Train future cybersecurity experts</li>
+                                    <li><i class="fas fa-check"></i> Publish research findings</li>
+                                </ul>
+                                <span class="flip-hint">← Click to go back</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flashcard" onclick="flipCard(this)">
+                        <div class="flashcard-inner">
+                            <div class="flashcard-front">
+                                <div class="card-icon"><i class="fas fa-balance-scale"></i></div>
+                                <h3>Government Agencies</h3>
+                                <p>Election security</p>
+                                <span class="flip-hint">Click to learn more →</span>
+                            </div>
+                            <div class="flashcard-back">
+                                <h3>Democratic Protection</h3>
+                                <ul>
+                                    <li><i class="fas fa-check"></i> Monitor election interference</li>
+                                    <li><i class="fas fa-check"></i> Detect foreign influence</li>
+                                    <li><i class="fas fa-check"></i> Identify propaganda bots</li>
+                                    <li><i class="fas fa-check"></i> Protect voting integrity</li>
+                                    <li><i class="fas fa-check"></i> Track coordinated campaigns</li>
+                                </ul>
+                                <span class="flip-hint">← Click to go back</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="about-section">
+                <h2><i class="fas fa-trophy"></i> Why Choose Our System?</h2>
+                <div class="benefits-grid">
+                    <div class="benefit-card">
+                        <div class="benefit-icon"><i class="fas fa-eye"></i></div>
+                        <h3>Transparency</h3>
+                        <p>Every decision is explainable with SHAP values showing exactly which features influenced the prediction</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon"><i class="fas fa-gauge-high"></i></div>
+                        <h3>Real-Time Analysis</h3>
+                        <p>Instant results in under 2 seconds per account with batch processing for thousands of profiles</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon"><i class="fas fa-wrench"></i></div>
+                        <h3>Easy Integration</h3>
+                        <p>Simple REST API and batch CSV upload make it easy to integrate with existing systems</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon"><i class="fas fa-chart-line"></i></div>
+                        <h3>Continuous Learning</h3>
+                        <p>Retrain models with new data directly from admin panel to adapt to evolving bot tactics</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon"><i class="fas fa-lock"></i></div>
+                        <h3>Secure & Private</h3>
+                        <p>Local deployment with MySQL database ensures your data never leaves your infrastructure</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon"><i class="fas fa-coins"></i></div>
+                        <h3>Cost-Effective</h3>
+                        <p>Open-source solution with no per-query API costs - run unlimited analyses on your own servers</p>
+                    </div>
+                </div>
+            </section>
+
+            
+            <section class="about-section cta-section">
+                <h2><i class="fas fa-hands-helping"></i> Ready to Get Started?</h2>
+                <p>Protect your social media ecosystem with intelligent spambot detection</p>
+                <div class="cta-buttons">
+                    <a href="{{ url_for('predict') }}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-search"></i> Try Single Analysis
+                    </a>
+                    <a href="{{ url_for('batch_predict') }}" class="btn btn-success btn-lg">
+                        <i class="fas fa-upload"></i> Upload Batch File
+                    </a>
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-outline btn-lg">
+                        <i class="fas fa-chart-line"></i> View Dashboard
+                    </a>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+
+<script>
+function flipCard(card) {
+    card.classList.toggle('flipped');
+}
+</script>
+
+<style>
+/* Stats Showcase */
+.stats-showcase {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0 3rem 0;
+}
+
+.stat-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 2rem;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    opacity: 0.9;
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    font-size: 0.95rem;
+    opacity: 0.9;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Flash Cards */
+.flashcards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.flashcard {
+    height: 300px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.flashcard-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.flashcard.flipped .flashcard-inner {
+    transform: rotateY(180deg);
+}
+
+.flashcard-front, .flashcard-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.flashcard-front {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.flashcard-back {
+    background: white;
+    transform: rotateY(180deg);
+    border: 2px solid #667eea;
+    text-align: left;
+}
+
+.card-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.flashcard-front h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.flashcard-front p {
+    font-size: 1rem;
+    opacity: 0.9;
+    margin-bottom: 1rem;
+}
+
+.flip-hint {
+    font-size: 0.85rem;
+    opacity: 0.8;
+    margin-top: auto;
+}
+
+.flashcard-back h3 {
+    color: #667eea;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.flashcard-back ul {
+    list-style: none;
+    padding: 0;
+    width: 100%;
+}
+
+.flashcard-back ul li {
+    padding: 0.5rem 0;
+    color: #555;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.flashcard-back ul li i {
+    color: #27ae60;
+}
+
+/* Benefits Grid */
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.benefit-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.benefit-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+.benefit-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+}
+
+.benefit-card h3 {
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+}
+
+.benefit-card p {
+    color: #666;
+    line-height: 1.6;
+}
+
+/* Workflow */
+.workflow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.workflow-step {
+    flex: 1;
+    min-width: 200px;
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.step-number {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0 auto 1rem auto;
+}
+
+.step-content h3 {
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.step-content p {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.workflow-arrow {
+    font-size: 2rem;
+    color: #667eea;
+    font-weight: 700;
+}
+
+/* Setup Guide */
+.setup-guide {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.setup-step {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.setup-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    flex-shrink: 0;
+}
+
+.setup-details h3 {
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+}
+
+.setup-details code {
+    background: #f5f5f5;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    display: inline-block;
+    margin-top: 0.5rem;
+    font-family: 'Courier New', monospace;
+    color: #667eea;
+}
+
+/* CTA Section */
+.cta-section {
+    text-align: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 3rem;
+    border-radius: 12px;
+    margin-top: 3rem;
+}
+
+.cta-section h2 {
+    color: white;
+    margin-bottom: 1rem;
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+}
+
+.cta-buttons .btn {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+}
+
+.intro-text {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #555;
+}
+
+.research-note {
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-left: 4px solid #667eea;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    line-height: 1.8;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .workflow {
+        flex-direction: column;
+    }
+    
+    .workflow-arrow {
+        transform: rotate(90deg);
+    }
+    
+    .stat-card {
+        padding: 1.5rem;
+    }
+    
+    .flashcard {
+        height: 280px;
+    }
+    
+    .cta-buttons {
+        flex-direction: column;
+    }
+    
+    .cta-buttons .btn {
+        width: 100%;
+    }
+}
+</style>
+{% endblock %}

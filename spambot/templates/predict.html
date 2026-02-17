@@ -1,0 +1,198 @@
+{% extends "base.html" %}
+
+{% block title %}Make Prediction - Spambot Detection{% endblock %}
+
+{% block content %}
+<div class="predict-container">
+    <div class="container">
+        <div class="page-header">
+            <h1><i class="fas fa-search"></i> Account Analysis</h1>
+            <p>Enter account details to detect if it's a spambot or genuine user</p>
+        </div>
+
+        <div class="predict-card">
+            <form method="POST" action="{{ url_for('predict') }}" class="predict-form">
+                <div class="form-section">
+                    <h3><i class="fas fa-user"></i> Account Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="username">Account Username/ID</label>
+                            <input type="text" id="username" name="username" class="form-control" placeholder="@username">
+                        </div>
+                        <div class="form-group">
+                            <label for="account_age_days">Account Age (days)</label>
+                            <input type="number" id="account_age_days" name="account_age_days" class="form-control" required min="1" placeholder="365">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3><i class="fas fa-users"></i> Follower Metrics</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="followers_count">Followers Count</label>
+                            <input type="number" id="followers_count" name="followers_count" class="form-control" required min="0" placeholder="1000">
+                        </div>
+                        <div class="form-group">
+                            <label for="following_count">Following Count</label>
+                            <input type="number" id="following_count" name="following_count" class="form-control" required min="0" placeholder="500">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3><i class="fas fa-comment"></i> Posting Activity</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="total_posts">Total Posts</label>
+                            <input type="number" id="total_posts" name="total_posts" class="form-control" required min="0" placeholder="500">
+                        </div>
+                        <div class="form-group">
+                            <label for="posts_per_day">Posts Per Day</label>
+                            <input type="number" id="posts_per_day" name="posts_per_day" class="form-control" step="0.1" required min="0" placeholder="3.5">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3><i class="fas fa-heart"></i> Engagement Metrics</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="avg_likes_per_post">Avg Likes Per Post</label>
+                            <input type="number" id="avg_likes_per_post" name="avg_likes_per_post" class="form-control" required min="0" placeholder="50">
+                        </div>
+                        <div class="form-group">
+                            <label for="avg_retweets_per_post">Avg Retweets Per Post</label>
+                            <input type="number" id="avg_retweets_per_post" name="avg_retweets_per_post" class="form-control" required min="0" placeholder="10">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3><i class="fas fa-id-card"></i> Profile Completeness</h3>
+                    <div class="form-row">
+                        <div class="form-group checkbox-group">
+                            <label>
+                                <input type="checkbox" name="has_profile_pic" value="1" checked>
+                                Has Profile Picture
+                            </label>
+                        </div>
+                        <div class="form-group checkbox-group">
+                            <label>
+                                <input type="checkbox" name="has_bio" value="1" checked>
+                                Has Bio/Description
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bio_length">Bio Length (characters)</label>
+                            <input type="number" id="bio_length" name="bio_length" class="form-control" required min="0" placeholder="150">
+                        </div>
+                        <div class="form-group checkbox-group">
+                            <label>
+                                <input type="checkbox" name="has_url" value="1">
+                                Has Website URL
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group checkbox-group">
+                            <label>
+                                <input type="checkbox" name="is_verified" value="1">
+                                Verified Account
+                            </label>
+                        </div>
+                        <div class="form-group checkbox-group">
+                            <label>
+                                <input type="checkbox" name="default_profile" value="1">
+                                Using Default Profile Theme
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3><i class="fas fa-chart-line"></i> Behavioral Patterns</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="tweet_similarity_score">Tweet Similarity Score (0-1)</label>
+                            <input type="number" id="tweet_similarity_score" name="tweet_similarity_score" class="form-control" step="0.01" required min="0" max="1" placeholder="0.3">
+                            <small>Higher values indicate repetitive content</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="hashtag_ratio">Hashtag Ratio (0-1)</label>
+                            <input type="number" id="hashtag_ratio" name="hashtag_ratio" class="form-control" step="0.01" required min="0" max="1" placeholder="0.2">
+                            <small>Ratio of posts with hashtags</small>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="mention_ratio">Mention Ratio (0-1)</label>
+                            <input type="number" id="mention_ratio" name="mention_ratio" class="form-control" step="0.01" required min="0" max="1" placeholder="0.3">
+                            <small>Ratio of posts mentioning others</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="url_ratio">URL Ratio (0-1)</label>
+                            <input type="number" id="url_ratio" name="url_ratio" class="form-control" step="0.01" required min="0" max="1" placeholder="0.15">
+                            <small>Ratio of posts with URLs</small>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="posting_time_variance">Posting Time Variance (0-1)</label>
+                            <input type="number" id="posting_time_variance" name="posting_time_variance" class="form-control" step="0.01" required min="0" max="1" placeholder="0.7">
+                            <small>Higher values indicate human-like patterns</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="network_diversity">Network Diversity (0-1)</label>
+                            <input type="number" id="network_diversity" name="network_diversity" class="form-control" step="0.01" required min="0" max="1" placeholder="0.6">
+                            <small>Diversity of interactions</small>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reputation_score">Reputation Score (0-1)</label>
+                            <input type="number" id="reputation_score" name="reputation_score" class="form-control" step="0.01" required min="0" max="1" placeholder="0.75">
+                            <small>Overall account reputation</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="fas fa-search"></i> Analyze Account
+                    </button>
+                    <button type="reset" class="btn btn-secondary btn-lg">
+                        <i class="fas fa-redo"></i> Reset Form
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="info-card">
+            <h3><i class="fas fa-info-circle"></i> Feature Guidelines</h3>
+            <ul>
+                <li><strong>Account Age:</strong> Older accounts (365+ days) are more likely to be genuine</li>
+                <li><strong>Follower Ratio:</strong> Balanced ratios (0.5-2.0) suggest genuine accounts</li>
+                <li><strong>Posting Frequency:</strong> Moderate posting (1-5 posts/day) is typical for humans</li>
+                <li><strong>Tweet Similarity:</strong> Low similarity (0.1-0.4) indicates diverse content</li>
+                <li><strong>Time Variance:</strong> High variance (0.6-1.0) suggests human behavior</li>
+                <li><strong>Network Diversity:</strong> Higher values indicate varied interactions</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<script>
+// Auto-fill demo data
+document.getElementById('posts_per_day').addEventListener('input', function() {
+    // Optional: Calculate total posts based on posts per day and account age
+    const accountAge = document.getElementById('account_age_days').value;
+    if (accountAge && this.value) {
+        const totalPosts = Math.round(this.value * accountAge);
+        document.getElementById('total_posts').value = totalPosts;
+    }
+});
+</script>
+{% endblock %}

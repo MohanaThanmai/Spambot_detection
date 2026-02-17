@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="container">
+        <div class="hero-content">
+            <h1>
+                <i class="fas fa-robot"></i>
+                Spambot & Fake Follower Detection
+            </h1>
+            <p class="hero-subtitle">Powered by Interpretable AI & Machine Learning</p>
+            <p class="hero-description">
+                Advanced detection system using transparent AI algorithms to identify spambots and fake followers 
+                on social networks with high accuracy and explainable results.
+            </p>
+            <div class="hero-buttons">
+                {% if not session.get('user_id') %}
+                    <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-user-plus"></i> Get Started
+                    </a>
+                    <a href="{{ url_for('login') }}" class="btn btn-secondary btn-lg">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </a>
+                {% else %}
+                    <a href="{{ url_for('predict') }}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-search"></i> Analyze Account
+                    </a>
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-secondary btn-lg">
+                        <i class="fas fa-chart-line"></i> Dashboard
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="features-section">
+    <div class="container">
+        <h2 class="section-title">Key Features</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3>Interpretable AI</h3>
+                <p>Transparent machine learning models with SHAP-based explanations for every prediction</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-bullseye"></i>
+                </div>
+                <h3>High Accuracy</h3>
+                <p>Achieves 80-85% accuracy in detecting spambots and fake followers</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <h3>Real-time Analysis</h3>
+                <p>Instant predictions with confidence scores and detailed behavioral insights</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-database"></i>
+                </div>
+                <h3>Batch Processing</h3>
+                <p>Analyze multiple accounts simultaneously with CSV upload support</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Secure Platform</h3>
+                <p>MySQL database integration with user authentication and role-based access</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-cogs"></i>
+                </div>
+                <h3>Admin Panel</h3>
+                <p>Comprehensive management dashboard for monitoring and model training</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="how-it-works">
+    <div class="container">
+        <h2 class="section-title">How It Works</h2>
+        <div class="steps-grid">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Data Collection</h3>
+                <p>Gather account metrics including followers, posts, engagement rates, and behavioral patterns</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Feature Analysis</h3>
+                <p>Analyze 20+ features using interpretable machine learning algorithms</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>AI Prediction</h3>
+                <p>Generate prediction with confidence score and SHAP-based explanations</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3>Actionable Insights</h3>
+                <p>Receive detailed report with transparent reasoning for moderation decisions</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="stats-section">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>85%</h3>
+                <p>Detection Accuracy</p>
+            </div>
+            <div class="stat-card">
+                <h3>20+</h3>
+                <p>Behavioral Features</p>
+            </div>
+            <div class="stat-card">
+                <h3>Real-time</h3>
+                <p>Instant Analysis</p>
+            </div>
+            <div class="stat-card">
+                <h3>100%</h3>
+                <p>Interpretable</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="cta-section">
+    <div class="container">
+        <h2>Ready to Detect Spambots?</h2>
+        <p>Join our platform and start analyzing social media accounts today</p>
+        {% if not session.get('user_id') %}
+            <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg">
+                <i class="fas fa-rocket"></i> Get Started Free
+            </a>
+        {% else %}
+            <a href="{{ url_for('predict') }}" class="btn btn-primary btn-lg">
+                <i class="fas fa-search"></i> Start Analyzing
+            </a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

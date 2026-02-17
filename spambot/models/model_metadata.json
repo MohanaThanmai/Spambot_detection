@@ -1,0 +1,63 @@
+{
+    "best_model_name": "Gradient Boosting",
+    "feature_names": [
+        "account_age_days",
+        "followers_count",
+        "following_count",
+        "total_posts",
+        "posts_per_day",
+        "follower_following_ratio",
+        "avg_likes_per_post",
+        "avg_retweets_per_post",
+        "has_profile_pic",
+        "has_bio",
+        "bio_length",
+        "has_url",
+        "is_verified",
+        "tweet_similarity_score",
+        "hashtag_ratio",
+        "mention_ratio",
+        "url_ratio",
+        "posting_time_variance",
+        "reputation_score",
+        "network_diversity",
+        "default_profile"
+    ],
+    "metrics": {
+        "accuracy": 0.9935,
+        "precision": 0.993006993006993,
+        "recall": 0.994,
+        "f1_score": 0.993503248375812,
+        "roc_auc": 0.999648
+    },
+    "all_models": {
+        "Random Forest": {
+            "accuracy": 0.9905,
+            "precision": 0.9870903674280039,
+            "recall": 0.994,
+            "f1_score": 0.9905331340308918,
+            "roc_auc": 0.99931
+        },
+        "Gradient Boosting": {
+            "accuracy": 0.9935,
+            "precision": 0.993006993006993,
+            "recall": 0.994,
+            "f1_score": 0.993503248375812,
+            "roc_auc": 0.999648
+        },
+        "Decision Tree": {
+            "accuracy": 0.985,
+            "precision": 0.985,
+            "recall": 0.985,
+            "f1_score": 0.985,
+            "roc_auc": 0.9925364999999998
+        },
+        "Logistic Regression": {
+            "accuracy": 0.9215,
+            "precision": 0.9210789210789211,
+            "recall": 0.922,
+            "f1_score": 0.9215392303848076,
+            "roc_auc": 0.979571
+        }
+    }
+}

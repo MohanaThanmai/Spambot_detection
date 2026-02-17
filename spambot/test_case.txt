@@ -1,0 +1,240 @@
+Test case-1
+
+Username: @spam_bot_2024
+Account Age (days): 15
+Followers Count: 45
+Following Count: 5000
+Total Posts: 750
+Posts Per Day: 50.0
+Avg Likes Per Post: 2
+Avg Retweets Per Post: 0
+Has Profile Picture: No (0)
+Has Bio: No (0)
+Bio Length: 0
+Has Website URL: Yes (1)
+Verified Account: No (0)
+Tweet Similarity Score: 0.92
+Hashtag Ratio: 0.75
+Mention Ratio: 0.65
+URL Ratio: 0.88
+Posting Time Variance: 0.15
+Reputation Score: 0.12
+Network Diversity: 0.08
+Default Profile: Yes (1)
+
+TEST CASE 2: 
+
+Username: @real_user_john
+Account Age (days): 850
+Followers Count: 1200
+Following Count: 980
+Total Posts: 2100
+Posts Per Day: 2.5
+Avg Likes Per Post: 45
+Avg Retweets Per Post: 12
+Has Profile Picture: Yes (1)
+Has Bio: Yes (1)
+Bio Length: 145
+Has Website URL: Yes (1)
+Verified Account: No (0)
+Tweet Similarity Score: 0.25
+Hashtag Ratio: 0.18
+Mention Ratio: 0.28
+URL Ratio: 0.12
+Posting Time Variance: 0.82
+Reputation Score: 0.78
+Network Diversity: 0.71
+Default Profile: No (0)
+
+TEST CASE 3: 
+
+Username: @follower_hunter
+Account Age (days): 45
+Followers Count: 28
+Following Count: 7500
+Total Posts: 380
+Posts Per Day: 8.4
+Avg Likes Per Post: 1
+Avg Retweets Per Post: 0
+Has Profile Picture: Yes (1)
+Has Bio: Yes (1)
+Bio Length: 35
+Has Website URL: No (0)
+Verified Account: No (0)
+Tweet Similarity Score: 0.68
+Hashtag Ratio: 0.52
+Mention Ratio: 0.71
+URL Ratio: 0.45
+Posting Time Variance: 0.28
+Reputation Score: 0.24
+Network Diversity: 0.15
+Default Profile: No (0)
+
+TEST CASE 4: 
+
+Username: @stealth_account
+Account Age (days): 320
+Followers Count: 650
+Following Count: 720
+Total Posts: 2800
+Posts Per Day: 8.8
+Avg Likes Per Post: 12
+Avg Retweets Per Post: 3
+Has Profile Picture: Yes (1)
+Has Bio: Yes (1)
+Bio Length: 85
+Has Website URL: Yes (1)
+Verified Account: No (0)
+Tweet Similarity Score: 0.48
+Hashtag Ratio: 0.35
+Mention Ratio: 0.42
+URL Ratio: 0.38
+Posting Time Variance: 0.52
+Reputation Score: 0.48
+Network Diversity: 0.38
+Default Profile: No (0)
+
+TEST CASE 5: 
+
+Username: @new_user_sarah
+Account Age (days): 95
+Followers Count: 125
+Following Count: 180
+Total Posts: 285
+Posts Per Day: 3.0
+Avg Likes Per Post: 8
+Avg Retweets Per Post: 2
+Has Profile Picture: Yes (1)
+Has Bio: Yes (1)
+Bio Length: 110
+Has Website URL: No (0)
+Verified Account: No (0)
+Tweet Similarity Score: 0.32
+Hashtag Ratio: 0.25
+Mention Ratio: 0.38
+URL Ratio: 0.15
+Posting Time Variance: 0.68
+Reputation Score: 0.58
+Network Diversity: 0.55
+Default Profile: No (0)
+
+TEST CASE 6: 
+
+Username: @promo_deals_24
+Account Age (days): 22
+Followers Count: 2100
+Following Count: 85
+Total Posts: 950
+Posts Per Day: 43.2
+Avg Likes Per Post: 5
+Avg Retweets Per Post: 1
+Has Profile Picture: Yes (1)
+Has Bio: Yes (1)
+Bio Length: 48
+Has Website URL: Yes (1)
+Verified Account: No (0)
+Tweet Similarity Score: 0.89
+Hashtag Ratio: 0.82
+Mention Ratio: 0.55
+URL Ratio: 0.91
+Posting Time Variance: 0.19
+Reputation Score: 0.18
+Network Diversity: 0.12
+Default Profile: Yes (1)
+
+TEST CASE 7
+
+Username: @content_creator_mike
+Account Age (days): 1250
+Followers Count: 8500
+Following Count: 420
+Total Posts: 5200
+Posts Per Day: 4.2
+Avg Likes Per Post: 185
+Avg Retweets Per Post: 42
+Has Profile Picture: Yes (1)
+Has Bio: Yes (1)
+Bio Length: 178
+Has Website URL: Yes (1)
+Verified Account: Yes (1)
+Tweet Similarity Score: 0.28
+Hashtag Ratio: 0.32
+Mention Ratio: 0.24
+URL Ratio: 0.22
+Posting Time Variance: 0.76
+Reputation Score: 0.88
+Network Diversity: 0.82
+Default Profile: No (0)
+
+TEST CASE 8: 
+
+Username: @inactive_spam
+Account Age (days): 180
+Followers Count: 150
+Following Count: 4200
+Total Posts: 120
+Posts Per Day: 0.67
+Avg Likes Per Post: 0
+Avg Retweets Per Post: 0
+Has Profile Picture: No (0)
+Has Bio: No (0)
+Bio Length: 0
+Has Website URL: No (0)
+Verified Account: No (0)
+Tweet Similarity Score: 0.78
+Hashtag Ratio: 0.65
+Mention Ratio: 0.58
+URL Ratio: 0.72
+Posting Time Variance: 0.22
+Reputation Score: 0.08
+Network Diversity: 0.05
+Default Profile: Yes (1)
+
+TEST CASE 9:
+
+Username: @casual_user_lisa
+Account Age (days): 620
+Followers Count: 245
+Following Count: 310
+Total Posts: 420
+Posts Per Day: 0.68
+Avg Likes Per Post: 12
+Avg Retweets Per Post: 3
+Has Profile Picture: Yes (1)
+Has Bio: Yes (1)
+Bio Length: 92
+Has Website URL: No (0)
+Verified Account: No (0)
+Tweet Similarity Score: 0.22
+Hashtag Ratio: 0.12
+Mention Ratio: 0.32
+URL Ratio: 0.08
+Posting Time Variance: 0.88
+Reputation Score: 0.68
+Network Diversity: 0.72
+Default Profile: No (0)
+
+TEST CASE 10: 
+
+Username: @mega_spam_xyz
+Account Age (days): 8
+Followers Count: 12
+Following Count: 9800
+Total Posts: 1200
+Posts Per Day: 150.0
+Avg Likes Per Post: 0
+Avg Retweets Per Post: 0
+Has Profile Picture: No (0)
+Has Bio: No (0)
+Bio Length: 0
+Has Website URL: Yes (1)
+Verified Account: No (0)
+Tweet Similarity Score: 0.98
+Hashtag Ratio: 0.88
+Mention Ratio: 0.82
+URL Ratio: 0.95
+Posting Time Variance: 0.05
+Reputation Score: 0.02
+Network Diversity: 0.01
+Default Profile: Yes (1)
+

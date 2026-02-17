@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Spambot Detection{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="container">
+        <div class="page-header">
+            <h1><i class="fas fa-chart-line"></i> Dashboard</h1>
+            <p>Overview of spambot detection activities</p>
+        </div>
+
+        <div class="stats-cards">
+            <div class="stat-card-large">
+                <div class="stat-icon bg-blue">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <div class="stat-content">
+                    <h3>{{ stats.total_predictions }}</h3>
+                    <p>Total Predictions</p>
+                </div>
+            </div>
+            <div class="stat-card-large">
+                <div class="stat-icon bg-red">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="stat-content">
+                    <h3>{{ stats.spambots_detected }}</h3>
+                    <p>Spambots Detected</p>
+                </div>
+            </div>
+            <div class="stat-card-large">
+                <div class="stat-icon bg-green">
+                    <i class="fas fa-user-check"></i>
+                </div>
+                <div class="stat-content">
+                    <h3>{{ stats.genuine_accounts }}</h3>
+                    <p>Genuine Accounts</p>
+                </div>
+            </div>
+            <div class="stat-card-large">
+                <div class="stat-icon bg-purple">
+                    <i class="fas fa-percentage"></i>
+                </div>
+                <div class="stat-content">
+                    {% if stats.total_predictions > 0 %}
+                        <h3>{{ "%.1f"|format((stats.spambots_detected / stats.total_predictions * 100)) }}%</h3>
+                    {% else %}
+                        <h3>0.0%</h3>
+                    {% endif %}
+                    <p>Detection Rate</p>
+                </div>
+            </div>
+        </div>
+
+        {% if model_metadata %}
+        <div class="model-info-card">
+            <h2><i class="fas fa-brain"></i> Model Information</h2>
+            <div class="model-details">
+                <div class="model-detail">
+                    <span class="label">Model Name:</span>
+                    <span class="value">{{ model_metadata.best_model_name }}</span>
+                </div>
+                <div class="model-detail">
+                    <span class="label">Accuracy:</span>
+                    <span class="value">{{ "%.2f"|format(model_metadata.metrics.accuracy * 100) }}%</span>
+                </div>
+                <div class="model-detail">
+                    <span class="label">Precision:</span>
+                    <span class="value">{{ "%.2f"|format(model_metadata.metrics.precision * 100) }}%</span>
+                </div>
+                <div class="model-detail">
+                    <span class="label">Recall:</span>
+                    <span class="value">{{ "%.2f"|format(model_metadata.metrics.recall * 100) }}%</span>
+                </div>
+                <div class="model-detail">
+                    <span class="label">F1-Score:</span>
+                    <span class="value">{{ "%.2f"|format(model_metadata.metrics.f1_score * 100) }}%</span>
+                </div>
+                <div class="model-detail">
+                    <span class="label">ROC-AUC:</span>
+                    <span class="value">{{ "%.2f"|format(model_metadata.metrics.roc_auc * 100) }}%</span>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+
+        <div class="recent-predictions">
+            <h2><i class="fas fa-history"></i> Recent Predictions</h2>
+            {% if stats.recent_predictions %}
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Username</th>
+                                <th>Prediction</th>
+                                <th>Confidence</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for pred in stats.recent_predictions %}
+                            <tr>
+                                <td>{{ pred.username }}</td>
+                                <td>
+                                    <span class="badge badge-{{ 'danger' if pred.prediction == 'Spambot' else 'success' }}">
+                                        {{ pred.prediction }}
+                                    </span>
+                                </td>
+                                <td>{{ "%.2f"|format(pred.confidence) }}%</td>
+                                <td>{{ pred.prediction_date.strftime('%Y-%m-%d %H:%M') }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <i class="fas fa-inbox"></i>
+                    <p>No predictions yet</p>
+                    <a href="{{ url_for('predict') }}" class="btn btn-primary">Make Your First Prediction</a>
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="quick-actions">
+            <h2><i class="fas fa-bolt"></i> Quick Actions</h2>
+            <div class="actions-grid">
+                <a href="{{ url_for('predict') }}" class="action-card">
+                    <i class="fas fa-search"></i>
+                    <h3>Single Prediction</h3>
+                    <p>Analyze a single account</p>
+                </a>
+                <a href="{{ url_for('batch_predict') }}" class="action-card">
+                    <i class="fas fa-upload"></i>
+                    <h3>Batch Prediction</h3>
+                    <p>Upload CSV file</p>
+                </a>
+                {% if session.get('is_admin') %}
+                <a href="{{ url_for('admin') }}" class="action-card">
+                    <i class="fas fa-cog"></i>
+                    <h3>Admin Panel</h3>
+                    <p>Manage system</p>
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

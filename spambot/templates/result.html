@@ -1,0 +1,250 @@
+{% extends "base.html" %}
+
+{% block title %}Prediction Result - Spambot Detection{% endblock %}
+
+{% block content %}
+<div class="result-container">
+    <div class="container">
+        <div class="page-header">
+            <h1><i class="fas fa-chart-pie"></i> Analysis Result</h1>
+            <p>Detailed prediction report for account: <strong>{{ features.username }}</strong></p>
+        </div>
+
+        <div class="result-card {% if result == 'Spambot' %}result-danger{% else %}result-success{% endif %}">
+            <div class="result-icon">
+                {% if result == 'Spambot' %}
+                    <i class="fas fa-robot"></i>
+                {% else %}
+                    <i class="fas fa-user-check"></i>
+                {% endif %}
+            </div>
+            <h2>Prediction: {{ result }}</h2>
+            <div class="confidence-bar">
+                <div class="confidence-label">
+                    <span>Confidence Score</span>
+                    <span class="confidence-value">{{ "%.2f"|format(confidence) }}%</span>
+                </div>
+                <div class="confidence-progress">
+                    <div class="confidence-fill" style="width: {{ confidence }}%"></div>
+                </div>
+            </div>
+            <p class="result-description">
+                {% if result == 'Spambot' %}
+                    This account shows strong indicators of automated behavior and spam patterns.
+                    It is recommended to flag this account for review or take moderation action.
+                {% else %}
+                    This account demonstrates genuine human behavior patterns and legitimate engagement.
+                    No immediate action required.
+                {% endif %}
+            </p>
+            <div class="result-model">
+                <small>Analyzed using: <strong>{{ model_name }}</strong></small>
+            </div>
+        </div>
+
+        <div class="analysis-grid">
+            <div class="analysis-card">
+                <h3><i class="fas fa-user"></i> Account Profile</h3>
+                <div class="metric-list">
+                    <div class="metric-item">
+                        <span class="metric-label">Account Age:</span>
+                        <span class="metric-value">{{ features.account_age_days }} days</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Followers:</span>
+                        <span class="metric-value">{{ features.followers_count }}</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Following:</span>
+                        <span class="metric-value">{{ features.following_count }}</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Follower/Following Ratio:</span>
+                        <span class="metric-value">{{ "%.2f"|format(features.follower_following_ratio) }}</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Profile Picture:</span>
+                        <span class="metric-value">
+                            {% if features.has_profile_pic %}
+                                <i class="fas fa-check-circle text-success"></i> Yes
+                            {% else %}
+                                <i class="fas fa-times-circle text-danger"></i> No
+                            {% endif %}
+                        </span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Has Bio:</span>
+                        <span class="metric-value">
+                            {% if features.has_bio %}
+                                <i class="fas fa-check-circle text-success"></i> Yes ({{ features.bio_length }} chars)
+                            {% else %}
+                                <i class="fas fa-times-circle text-danger"></i> No
+                            {% endif %}
+                        </span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Verified:</span>
+                        <span class="metric-value">
+                            {% if features.is_verified %}
+                                <i class="fas fa-check-circle text-success"></i> Yes
+                            {% else %}
+                                <i class="fas fa-times-circle text-muted"></i> No
+                            {% endif %}
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="analysis-card">
+                <h3><i class="fas fa-chart-line"></i> Activity Metrics</h3>
+                <div class="metric-list">
+                    <div class="metric-item">
+                        <span class="metric-label">Total Posts:</span>
+                        <span class="metric-value">{{ features.total_posts }}</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Posts Per Day:</span>
+                        <span class="metric-value">{{ "%.2f"|format(features.posts_per_day) }}</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Avg Likes/Post:</span>
+                        <span class="metric-value">{{ features.avg_likes_per_post }}</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Avg Retweets/Post:</span>
+                        <span class="metric-value">{{ features.avg_retweets_per_post }}</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Tweet Similarity:</span>
+                        <span class="metric-value">{{ "%.3f"|format(features.tweet_similarity_score) }}</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Hashtag Ratio:</span>
+                        <span class="metric-value">{{ "%.3f"|format(features.hashtag_ratio) }}</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">URL Ratio:</span>
+                        <span class="metric-value">{{ "%.3f"|format(features.url_ratio) }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="analysis-card">
+                <h3><i class="fas fa-brain"></i> Behavioral Analysis</h3>
+                <div class="metric-list">
+                    <div class="metric-item">
+                        <span class="metric-label">Posting Time Variance:</span>
+                        <span class="metric-value">{{ "%.3f"|format(features.posting_time_variance) }}</span>
+                        <span class="metric-badge">
+                            {% if features.posting_time_variance > 0.6 %}
+                                <span class="badge badge-success">Human-like</span>
+                            {% else %}
+                                <span class="badge badge-warning">Automated</span>
+                            {% endif %}
+                        </span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Network Diversity:</span>
+                        <span class="metric-value">{{ "%.3f"|format(features.network_diversity) }}</span>
+                        <span class="metric-badge">
+                            {% if features.network_diversity > 0.5 %}
+                                <span class="badge badge-success">High</span>
+                            {% else %}
+                                <span class="badge badge-warning">Low</span>
+                            {% endif %}
+                        </span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Reputation Score:</span>
+                        <span class="metric-value">{{ "%.3f"|format(features.reputation_score) }}</span>
+                        <span class="metric-badge">
+                            {% if features.reputation_score > 0.6 %}
+                                <span class="badge badge-success">Good</span>
+                            {% elif features.reputation_score > 0.4 %}
+                                <span class="badge badge-warning">Moderate</span>
+                            {% else %}
+                                <span class="badge badge-danger">Poor</span>
+                            {% endif %}
+                        </span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Mention Ratio:</span>
+                        <span class="metric-value">{{ "%.3f"|format(features.mention_ratio) }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="interpretation-card">
+            <h3><i class="fas fa-lightbulb"></i> Interpretable AI Insights</h3>
+            <div class="insights-grid">
+                <div class="insight-item">
+                    <h4>Key Indicators</h4>
+                    <ul>
+                        {% if result == 'Spambot' %}
+                            {% if features.account_age_days < 180 %}
+                                <li><i class="fas fa-exclamation-triangle text-warning"></i> Relatively new account ({{ features.account_age_days }} days)</li>
+                            {% endif %}
+                            {% if features.posts_per_day > 20 %}
+                                <li><i class="fas fa-exclamation-triangle text-warning"></i> High posting frequency ({{ "%.1f"|format(features.posts_per_day) }} posts/day)</li>
+                            {% endif %}
+                            {% if features.tweet_similarity_score > 0.6 %}
+                                <li><i class="fas fa-exclamation-triangle text-warning"></i> High content similarity ({{ "%.2f"|format(features.tweet_similarity_score) }})</li>
+                            {% endif %}
+                            {% if features.posting_time_variance < 0.4 %}
+                                <li><i class="fas fa-exclamation-triangle text-warning"></i> Low time variance suggests automation</li>
+                            {% endif %}
+                            {% if features.reputation_score < 0.4 %}
+                                <li><i class="fas fa-exclamation-triangle text-warning"></i> Low reputation score</li>
+                            {% endif %}
+                        {% else %}
+                            {% if features.account_age_days > 365 %}
+                                <li><i class="fas fa-check-circle text-success"></i> Established account ({{ features.account_age_days }} days)</li>
+                            {% endif %}
+                            {% if features.posts_per_day < 10 %}
+                                <li><i class="fas fa-check-circle text-success"></i> Normal posting frequency ({{ "%.1f"|format(features.posts_per_day) }} posts/day)</li>
+                            {% endif %}
+                            {% if features.posting_time_variance > 0.6 %}
+                                <li><i class="fas fa-check-circle text-success"></i> Human-like posting patterns</li>
+                            {% endif %}
+                            {% if features.reputation_score > 0.6 %}
+                                <li><i class="fas fa-check-circle text-success"></i> Good reputation score</li>
+                            {% endif %}
+                            {% if features.network_diversity > 0.5 %}
+                                <li><i class="fas fa-check-circle text-success"></i> Diverse network interactions</li>
+                            {% endif %}
+                        {% endif %}
+                    </ul>
+                </div>
+                <div class="insight-item">
+                    <h4>Recommendations</h4>
+                    <ul>
+                        {% if result == 'Spambot' %}
+                            <li><i class="fas fa-shield-alt"></i> Flag account for manual review</li>
+                            <li><i class="fas fa-eye"></i> Monitor posting patterns closely</li>
+                            <li><i class="fas fa-ban"></i> Consider rate limiting or restrictions</li>
+                            <li><i class="fas fa-envelope"></i> Send verification challenge if needed</li>
+                        {% else %}
+                            <li><i class="fas fa-check"></i> No immediate action required</li>
+                            <li><i class="fas fa-shield-alt"></i> Continue normal monitoring</li>
+                            <li><i class="fas fa-handshake"></i> Engage normally with this account</li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <a href="{{ url_for('predict') }}" class="btn btn-primary">
+                <i class="fas fa-redo"></i> Analyze Another Account
+            </a>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">
+                <i class="fas fa-chart-line"></i> Back to Dashboard
+            </a>
+            <button onclick="window.print()" class="btn btn-outline">
+                <i class="fas fa-print"></i> Print Report
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}

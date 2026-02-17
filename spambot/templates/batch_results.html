@@ -1,0 +1,306 @@
+{% extends "base.html" %}
+
+{% block title %}Batch Results - Spambot Detection{% endblock %}
+
+{% block content %}
+<div class="batch-results-container">
+    <div class="container">
+        <div class="page-header">
+            <h1><i class="fas fa-check-circle"></i> Batch Analysis Complete</h1>
+            <p>Results for {{ total }} accounts analyzed</p>
+        </div>
+
+        <div class="summary-cards">
+            <div class="summary-card bg-blue">
+                <div class="summary-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="summary-content">
+                    <h3>{{ total }}</h3>
+                    <p>Total Accounts</p>
+                </div>
+            </div>
+            <div class="summary-card bg-red">
+                <div class="summary-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="summary-content">
+                    <h3>{{ spambots }}</h3>
+                    <p>Spambots Detected</p>
+                </div>
+            </div>
+            <div class="summary-card bg-green">
+                <div class="summary-icon">
+                    <i class="fas fa-user-check"></i>
+                </div>
+                <div class="summary-content">
+                    <h3>{{ genuine }}</h3>
+                    <p>Genuine Accounts</p>
+                </div>
+            </div>
+            <div class="summary-card bg-purple">
+                <div class="summary-icon">
+                    <i class="fas fa-percentage"></i>
+                </div>
+                <div class="summary-content">
+                    <h3>{{ "%.1f"|format(spambots/total*100) }}%</h3>
+                    <p>Detection Rate</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="results-table-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h2><i class="fas fa-table"></i> Detailed Results</h2>
+                <button onclick="exportTableToCSV('resultsTable', 'batch_results.csv')" class="btn btn-outline">
+                    <i class="fas fa-download"></i> Export Results
+                </button>
+            </div>
+            
+            <div class="table-responsive">
+                <table class="data-table" id="resultsTable">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Username</th>
+                            <th>Account Age</th>
+                            <th>Followers</th>
+                            <th>Following</th>
+                            <th>Posts/Day</th>
+                            <th>Prediction</th>
+                            <th>Confidence</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for result in results %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td><strong>{{ result.get('username', 'Account ' + loop.index|string) }}</strong></td>
+                            <td>{{ result.account_age_days }} days</td>
+                            <td>{{ result.followers_count }}</td>
+                            <td>{{ result.following_count }}</td>
+                            <td>{{ "%.2f"|format(result.posts_per_day) }}</td>
+                            <td>
+                                <span class="badge badge-{{ 'danger' if result.prediction == 'Spambot' else 'success' }}">
+                                    {% if result.prediction == 'Spambot' %}
+                                        <i class="fas fa-robot"></i>
+                                    {% else %}
+                                        <i class="fas fa-user-check"></i>
+                                    {% endif %}
+                                    {{ result.prediction }}
+                                </span>
+                            </td>
+                            <td>
+                                <div class="confidence-mini-bar">
+                                    <div class="confidence-mini-fill {{ 'high' if result.confidence > 80 else 'medium' if result.confidence > 60 else 'low' }}" 
+                                         style="width: {{ result.confidence }}%"></div>
+                                </div>
+                                <span class="confidence-text">{{ "%.2f"|format(result.confidence) }}%</span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <a href="{{ url_for('batch_predict') }}" class="btn btn-primary">
+                <i class="fas fa-upload"></i> Upload Another File
+            </a>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">
+                <i class="fas fa-chart-line"></i> Back to Dashboard
+            </a>
+            <button onclick="window.print()" class="btn btn-outline">
+                <i class="fas fa-print"></i> Print Report
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+function exportTableToCSV(tableId, filename) {
+    const table = document.getElementById(tableId);
+    const rows = Array.from(table.querySelectorAll('tr'));
+    
+    const csv = rows.map(row => {
+        const cells = Array.from(row.querySelectorAll('th, td'));
+        return cells.map(cell => {
+            // Remove HTML tags and get text content
+            let text = cell.textContent.trim();
+            // Escape quotes and wrap in quotes if contains comma
+            if (text.includes(',') || text.includes('"')) {
+                text = '"' + text.replace(/"/g, '""') + '"';
+            }
+            return text;
+        }).join(',');
+    }).join('\n');
+    
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    const url = URL.createObjectURL(blob);
+    
+    link.setAttribute('href', url);
+    link.setAttribute('download', filename);
+    link.style.visibility = 'hidden';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+}
+</script>
+
+<style>
+.batch-results-container {
+    padding: 2rem 0;
+}
+
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.summary-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    transition: transform 0.3s ease;
+}
+
+.summary-card:hover {
+    transform: translateY(-5px);
+}
+
+.summary-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: white;
+}
+
+.bg-blue .summary-icon {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.bg-red .summary-icon {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.bg-green .summary-icon {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.bg-purple .summary-icon {
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+    color: #764ba2;
+}
+
+.summary-content h3 {
+    font-size: 2.5rem;
+    margin: 0;
+    color: #2c3e50;
+    font-weight: 700;
+}
+
+.summary-content p {
+    margin: 0;
+    color: #7f8c8d;
+    font-size: 1rem;
+}
+
+.results-table-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+}
+
+.confidence-mini-bar {
+    width: 100px;
+    height: 8px;
+    background: #ecf0f1;
+    border-radius: 10px;
+    overflow: hidden;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 0.5rem;
+}
+
+.confidence-mini-fill {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.5s ease;
+}
+
+.confidence-mini-fill.high {
+    background: linear-gradient(90deg, #27ae60, #2ecc71);
+}
+
+.confidence-mini-fill.medium {
+    background: linear-gradient(90deg, #f39c12, #f1c40f);
+}
+
+.confidence-mini-fill.low {
+    background: linear-gradient(90deg, #e74c3c, #c0392b);
+}
+
+.confidence-text {
+    font-weight: 600;
+    color: #2c3e50;
+    font-size: 0.9rem;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .summary-cards {
+        grid-template-columns: 1fr;
+    }
+    
+    .summary-card {
+        padding: 1.5rem;
+    }
+    
+    .summary-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+    }
+    
+    .summary-content h3 {
+        font-size: 2rem;
+    }
+    
+    .confidence-mini-bar {
+        width: 60px;
+    }
+}
+
+@media print {
+    .action-buttons, .page-header p {
+        display: none;
+    }
+    
+    .summary-card {
+        break-inside: avoid;
+    }
+}
+</style>
+{% endblock %}
